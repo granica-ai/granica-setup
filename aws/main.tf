@@ -258,12 +258,12 @@ resource "aws_security_group" "admin_server" {
 
 
   dynamic "ingress" {
-    for_each = var.public_ip_enabled ? [1] : []
+    for_each = var.public_ip_enabled && length(var.ssh_ingress_cidrs) > 0 ? [1] : []
     content {
       from_port   = 22
       to_port     = 22
       protocol    = "tcp"
-      cidr_blocks = ["0.0.0.0/0"]
+      cidr_blocks = var.ssh_ingress_cidrs
     }
   }
 }

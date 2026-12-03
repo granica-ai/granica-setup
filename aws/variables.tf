@@ -40,6 +40,12 @@ variable "public_ip_enabled" {
   default = false
 }
 
+variable "ssh_ingress_cidrs" {
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+  description = "CIDR blocks allowed to reach SSH on the admin server when public_ip_enabled is true. Set to [] to add no SSH rule (Session Manager and instance_connect do not need it)."
+}
+
 variable "server_name" {
   description = "Suffix for the admin server instance name"
   type        = string
